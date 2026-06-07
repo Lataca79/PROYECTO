@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Soluciones Profesionales Integrales</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#f4f6f9;
+}
+
+header {
+    background:linear-gradient(90deg,#2c3e50,#1abc9c);
+    color:white;
+    text-align:center;
+    padding:50px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    position:relative;
+}
+
+.flag-spain {
+    font-size:40px;
+    position:absolute;
+    top:15px;
+    left:20px;
+}
+
+/* HEADER */
+
+header img {
+    width:160px;
+    height:160px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid rgba(255,255,255,0.8);
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.header-nav {
+    font-size:16px;
+    letter-spacing:0.5px;
+}
+
+.header-nav a {
+    color:white;
+    text-decoration:none;
+    transition:all 0.3s ease;
+    padding:8px 12px;
+    border-radius:5px;
+}
+
+.header-nav a:hover {
+    background:rgba(255,255,255,0.2);
+    text-decoration:underline;
+}
+
+.language-selector {
+    position:absolute;
+    top:20px;
+    right:20px;
+    display:flex;
+    gap:10px;
+}
+
+.lang-btn {
+    background:rgba(255,255,255,0.2);
+    color:white;
+    border:2px solid white;
+    padding:8px 15px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+    transition:all 0.3s ease;
+}
+
+.lang-btn:hover {
+    background:rgba(255,255,255,0.3);
+}
+
+.lang-btn.active {
+    background:white;
+    color:#2c3e50;
+    border-color:white;
+}
+
+/* SECCIONES */
+section {
+    max-width:1100px;
+    margin:40px auto;
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2 {
+    border-left:5px solid #1abc9c;
+    padding-left:10px;
+}
+
+/* IMÁGENES */
+img {
+    width:100%;
+    max-width:600px;
+    border-radius:10px;
+    margin:20px 0;
+}
+
+/* CONTACTO */
+.tab-container {
+    background:#fff;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    overflow:hidden;
+    margin:40px auto;
+    max-width:1100px;
+}
+
+.tab-buttons {
+    display:flex;
+    background:#f0f2f6;
+    gap:2px;
+}
+
+.tab-buttons button {
+    flex:1;
+    padding:15px;
+    font-size:16px;
+    border:none;
+    background:transparent;
+    cursor:pointer;
+    color:#2c3e50;
+}
+
+.tab-buttons button.active {
+    background:#1abc9c;
+    color:white;
+}
+
+.tab-content {
+    padding:30px;
+    color:#2c3e50;
+    line-height:1.7;
+    display:none;
+}
+
+.tab-content.active {
+    display:block;
+}
+
+.tab-close {
+    position:absolute;
+    right:18px;
+    top:18px;
+    background:transparent;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    color:#666;
+}
+
+.tab-close:hover {
+    color:#1abc9c;
+}
+
+.tab-item {
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:8px;
+}
+
+.tab-btn-close {
+    background:transparent;
+    border:none;
+    font-size:16px;
+    cursor:pointer;
+    color:#666;
+    padding:6px 8px;
+    border-radius:6px;
+}
+
+.tab-btn-close:hover {
+    color:#1abc9c;
+    background:rgba(26,188,156,0.08);
+}
+
+.tab-content h3 {
+    margin-top:0;
+}
+
+form {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, textarea {
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button {
+    background:#1abc9c;
+    color:white;
+    border:none;
+    padding:10px;
+    cursor:pointer;
+}
+
+/* CHATBOT */
+#chatbot {
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:320px;
+    max-width:calc(100vw - 40px);
+    background:white;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.15);
+    z-index:1000;
+    transition:all 0.3s ease;
+}
+
+#chatbot.collapsed {
+    width:60px;
+    height:60px;
+    padding:0;
+}
+
+#chatbot.collapsed #chatbot-content {
+    display:none;
+}
+
+#chatbot.collapsed #toggle-btn {
+    display:flex;
+}
+
+#chatbot.expanded #toggle-btn {
+    display:none;
+}
+
+#toggle-btn {
+    width:100%;
+    height:100%;
+    background:#1abc9c;
+    border:none;
+    border-radius:15px;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+#toggle-btn:hover {
+    background:#0e9d8a;
+}
+
+#chatbot-content {
+    padding:15px;
+    position:relative;
+}
+
+#close-btn {
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:none;
+    border:none;
+    font-size:20px;
+    cursor:pointer;
+    color:#2c3e50;
+}
+
+#close-btn:hover {
+    color:#1abc9c;
+}
+
+.chat-questions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.chat-questions button {
+    flex:1 1 48%;
+    min-width:120px;
+    padding:8px 10px;
+    background:#f0f2f6;
+    border:1px solid #d1d7e0;
+    border-radius:8px;
+    color:#2c3e50;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.chat-questions button:hover {
+    background:#1abc9c;
+    color:white;
+}
+
+#chatbot #chat {
+    max-height:260px;
+    overflow-y:auto;
+    margin-bottom:10px;
+}
+
+#chatbot #chat p {
+    margin:8px 0;
+}
+
+#chatbot input {
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+/* WHATSAPP */
+.whatsapp-container {
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    z-index:999;
+}
+
+.whatsapp {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    width:50px;
+    height:50px;
+    background:#25D366;
+    color:white;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:24px;
+    border:none;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.whatsapp:hover {
+    background:#20ba58;
+    transform:scale(1.1);
+}
+
+.whatsapp-container.closed .whatsapp {
+    display:none;
+}
+
+.whatsapp-close {
+    display:none;
+    position:fixed;
+    bottom:20px;
+    left:20px;
+    background:#25D366;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:none;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    align-items:center;
+    justify-content:center;
+}
+
+.whatsapp-container.closed .whatsapp-close {
+    display:flex;
+}
+
+.whatsapp-close:hover {
+    background:#20ba58;
+    transform:scale(1.1);
+}
+
+/* REDES */
+.social {
+    text-align:center;
+}
+
+.social img {
+    width:40px;
+    margin:10px;
+}
+
+footer {
+    background:#2c3e50;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="flag-spain">🇪🇸</div>
+<div class="language-selector">
+<button class="lang-btn active" data-lang="es">ES</button>
+<button class="lang-btn" data-lang="en">EN</button>
+</div>
+<img src="foto.jpg.png" alt="Foto de cabecera">
+<h1 data-es="Soluciones Profesionales Integrales" data-en="Integral Professional Solutions">Soluciones Profesionales Integrales</h1>
+<p class="header-nav">
+<a href="#admin" data-es="Administración" data-en="Administration">Administración</a> · 
+<a href="#gestoria" data-es="Gestoría" data-en="Business Advisory">Gestoría</a> · 
+<a href="#informatica" data-es="Informática" data-en="IT Solutions">Informática</a> · 
+<a href="#informatica" data-es="Inteligencia Artificial" data-en="Artificial Intelligence">Inteligencia Artificial</a>
+</p>
+</header>
+
+<!-- INTRO -->
+<section>
+<h2 data-es="Sobre Nosotros" data-en="About Us">Sobre Nosotros</h2>
+
+<p data-es="En un entorno empresarial cada vez más exigente, ofrecemos un servicio integral diseñado para cubrir todas las necesidades administrativas, fiscales y tecnológicas." data-en="In an increasingly demanding business environment, we offer a comprehensive service designed to meet all administrative, tax and technological needs.">En un entorno empresarial cada vez más exigente, ofrecemos un servicio integral diseñado para cubrir todas las necesidades administrativas, fiscales y tecnológicas.</p>
+
+<p data-es="Nuestro objetivo es ayudar a empresas y autónomos a optimizar su tiempo, reducir costes y mejorar su productividad mediante soluciones eficientes y personalizadas." data-en="Our goal is to help companies and freelancers optimize their time, reduce costs and improve their productivity through efficient and personalized solutions.">Nuestro objetivo es ayudar a empresas y autónomos a optimizar su tiempo, reducir costes y mejorar su productividad mediante soluciones eficientes y personalizadas.</p>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum" class="tab-container">
+    <div class="tab-buttons">
+        <div class="tab-item">
+            <button class="active" data-tab="cv" data-es="Currículum" data-en="Resume">Currículum</button>
+            <button class="tab-btn-close" data-for="cv" aria-label="Cerrar pestaña">✕</button>
+        </div>
+    </div>
+    <div class="tab-content" id="cv">
+        <h2 data-es="Currículum Profesional" data-en="Professional Resume">Currículum Profesional</h2>
+        <p><strong data-es="Más de 20 años de experiencia en el sector de la administración." data-en="More than 20 years of experience in the administration sector.">Más de 20 años de experiencia en el sector de la administración.</strong> <span data-es="Profesional con una trayectoria sólida en gestión administrativa, contabilidad, recursos humanos y dirección de proyectos. Especializado en la implantación de procesos eficientes, automatización de tareas y apoyo integral a pymes, autónomos y despachos profesionales." data-en="Professional with a solid track record in administrative management, accounting, human resources and project management. Specialized in the implementation of efficient processes, task automation and comprehensive support to SMEs, freelancers and professional offices.">Profesional con una trayectoria sólida en gestión administrativa, contabilidad, recursos humanos y dirección de proyectos. Especializado en la implantación de procesos eficientes, automatización de tareas y apoyo integral a pymes, autónomos y despachos profesionales.</span></p>
+        <h3 data-es="Resumen de experiencia" data-en="Experience Summary">Resumen de experiencia</h3>
+        <ul>
+            <li data-es="Gestión administrativa integral de empresas de servicios, comercio y nuevas tecnologías." data-en="Comprehensive administrative management of service companies, commerce and new technologies.">Gestión administrativa integral de empresas de servicios, comercio y nuevas tecnologías.</li>
+            <li data-es="Coordinación de equipos de trabajo, supervisión de tareas y formación interna." data-en="Coordination of work teams, task supervision and internal training.">Coordinación de equipos de trabajo, supervisión de tareas y formación interna.</li>
+            <li data-es="Implementación de sistemas de facturación digital, control de cobros y pagos, y reporting financiero." data-en="Implementation of digital invoicing systems, collection and payment control, and financial reporting.">Implementación de sistemas de facturación digital, control de cobros y pagos, y reporting financiero.</li>
+            <li data-es="Asesoramiento fiscal y laboral, preparación de impuestos, nóminas, seguros sociales y trámites legales." data-en="Tax and labor advisory, tax preparation, payroll, social security and legal procedures.">Asesoramiento fiscal y laboral, preparación de impuestos, nóminas, seguros sociales y trámites legales.</li>
+            <li data-es="Desarrollo e integración de soluciones informáticas para la gestión eficiente de la empresa." data-en="Development and integration of IT solutions for efficient business management.">Desarrollo e integración de soluciones informáticas para la gestión eficiente de la empresa.</li>
+        </ul>
+        <h3 data-es="Experiencia profesional" data-en="Professional Experience">Experiencia profesional</h3>
+        <p data-es="Durante más de dos décadas he trabajado con empresas de distintos tamaños, desde autónomos y startups hasta pymes consolidadas. Mi experiencia abarca:" data-en="For more than two decades I have worked with companies of different sizes, from freelancers and startups to established SMEs. My experience covers:">Durante más de dos décadas he trabajado con empresas de distintos tamaños, desde autónomos y startups hasta pymes consolidadas. Mi experiencia abarca:</p>
+        <ul>
+            <li data-es="Dirección administrativa y gestión de operaciones diarias." data-en="Administrative management and daily operations management.">Dirección administrativa y gestión de operaciones diarias.</li>
+            <li data-es="Control y supervisión de presupuestos, cuentas bancarias y tesorería." data-en="Budget control and supervision, bank accounts and treasury.">Control y supervisión de presupuestos, cuentas bancarias y tesorería.</li>
+            <li data-es="Relación con proveedores, clientes y organismos oficiales." data-en="Relationships with suppliers, customers and official agencies.">Relación con proveedores, clientes y organismos oficiales.</li>
+            <li data-es="Optimización de procesos internos para reducir tiempos y costes." data-en="Optimization of internal processes to reduce time and costs.">Optimización de procesos internos para reducir tiempos y costes.</li>
+            <li data-es="Análisis de resultados y elaboración de informes de gestión." data-en="Analysis of results and preparation of management reports.">Análisis de resultados y elaboración de informes de gestión.</li>
+        </ul>
+        <h3 data-es="Habilidades clave" data-en="Key Skills">Habilidades clave</h3>
+        <ul>
+            <li data-es="Administración y gestión financiera" data-en="Administration and financial management">Administración y gestión financiera</li>
+            <li data-es="Asesoría fiscal y laboral" data-en="Tax and labor advisory">Asesoría fiscal y laboral</li>
+            <li data-es="Gestión documental y digitalización" data-en="Document management and digitalization">Gestión documental y digitalización</li>
+            <li data-es="Implementación de herramientas tecnológicas" data-en="Implementation of technological tools">Implementación de herramientas tecnológicas</li>
+            <li data-es="Comunicación clara con clientes y equipos" data-en="Clear communication with customers and teams">Comunicación clara con clientes y equipos</li>
+        </ul>
+        <p data-es="Este currículum refleja un perfil profesional orientado a ofrecer soluciones prácticas y eficaces, con experiencia real en el acompañamiento de empresas en su crecimiento y transformación digital." data-en="This curriculum reflects a professional profile oriented to offer practical and effective solutions, with real experience in supporting companies in their growth and digital transformation.">Este currículum refleja un perfil profesional orientado a ofrecer soluciones prácticas y eficaces, con experiencia real en el acompañamiento de empresas en su crecimiento y transformación digital.</p>
+    </div>
+</div>
+
+<!-- ADMIN -->
+<section id="admin">
+<h2 data-es="Administración Profesional" data-en="Professional Administration">Administración Profesional</h2>
+
+<p data-es="Ofrecemos gestión documental, facturación, control de cobros y pagos, atención al cliente y organización administrativa completa." data-en="We offer document management, invoicing, collection and payment control, customer service and complete administrative organization.">Ofrecemos gestión documental, facturación, control de cobros y pagos, atención al cliente y organización administrativa completa.</p>
+
+<p data-es="Trabajamos con herramientas digitales avanzadas para garantizar eficiencia y control." data-en="We work with advanced digital tools to ensure efficiency and control.">Trabajamos con herramientas digitales avanzadas para garantizar eficiencia y control.</p>
+
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f">
+</section>
+
+<!-- GESTORIA -->
+<section id="gestoria">
+<h2 data-es="Gestoría y Asesoría" data-en="Business Advisory & Consulting">Gestoría y Asesoría</h2>
+
+<p data-es="Asesoramiento fiscal, laboral y contable adaptado a cada cliente." data-en="Tax, labor and accounting advice tailored to each client.">Asesoramiento fiscal, laboral y contable adaptado a cada cliente.</p>
+
+<p data-es="Gestión de impuestos, nóminas, seguros sociales y cumplimiento legal." data-en="Management of taxes, payroll, social security and legal compliance.">Gestión de impuestos, nóminas, seguros sociales y cumplimiento legal.</p>
+
+<img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85">
+</section>
+
+<!-- INFORMATICA -->
+<section id="informatica">
+<h2 data-es="Informática e Inteligencia Artificial" data-en="IT and Artificial Intelligence">Informática e Inteligencia Artificial</h2>
+
+<p data-es="Desarrollo web, automatización de procesos e implementación de inteligencia artificial." data-en="Web development, process automation and implementation of artificial intelligence.">Desarrollo web, automatización de procesos e implementación de inteligencia artificial.</p>
+
+<p data-es="Digitalizamos tu negocio para mejorar productividad y competitividad." data-en="We digitize your business to improve productivity and competitiveness.">Digitalizamos tu negocio para mejorar productividad y competitividad.</p>
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+</section>
+
+<!-- CONTACTO -->
+<section>
+<h2 data-es="Contacto" data-en="Contact">Contacto</h2>
+
+<p data-es="Solicita información sin compromiso. Te ayudamos a encontrar la mejor solución." data-en="Request information with no obligation. We help you find the best solution.">Solicita información sin compromiso. Te ayudamos a encontrar la mejor solución.</p>
+
+<form action="https://formspree.io/f/XXXXXXXX" method="POST">
+<input type="text" name="nombre" data-es="Nombre" data-en="Name" placeholder="Nombre" required>
+<input type="email" name="email" data-es="Correo" data-en="Email" placeholder="Correo" required>
+<textarea name="mensaje" data-es="Mensaje" data-en="Message" placeholder="Mensaje"></textarea>
+<button type="submit" data-es="Enviar" data-en="Send">Enviar</button>
+</form>
+
+<div class="social">
+<h3 data-es="Síguenos" data-en="Follow us">Síguenos</h3>
+<img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733558.png">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+</div>
+</section>
+
+<!-- WHATSAPP -->
+<div class="whatsapp-container">
+<a class="whatsapp" href="https://wa.me/34600000000" target="_blank">💬</a>
+<button class="whatsapp-close">✕</button>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot" class="collapsed">
+<button id="toggle-btn">💬</button>
+<div id="chatbot-content">
+<button id="close-btn">✕</button>
+<p data-es="Asistente IA" data-en="AI Assistant"><b>Asistente IA</b></p>
+<div class="chat-questions">
+    <button data-quick="hola" data-es="Hola" data-en="Hello">Hola</button>
+    <button data-quick="servicios" data-es="Servicios" data-en="Services">Servicios</button>
+    <button data-quick="experiencia" data-es="Experiencia" data-en="Experience">Experiencia</button>
+    <button data-quick="sectores" data-es="Sectores" data-en="Sectors">Sectores</button>
+    <button data-quick="horario" data-es="Horario" data-en="Schedule">Horario</button>
+    <button data-quick="ubicacion" data-es="Ubicación" data-en="Location">Ubicación</button>
+    <button data-quick="coste" data-es="Coste" data-en="Cost">Coste</button>
+    <button data-quick="tiempos" data-es="Tiempos" data-en="Timeline">Tiempos</button>
+    <button data-quick="proceso" data-es="Proceso" data-en="Process">Proceso</button>
+    <button data-quick="contacto" data-es="Contacto" data-en="Contact">Contacto</button>
+</div>
+<div id="chat"></div>
+<input type="text" id="msg" data-es="Escribe..." data-en="Type..." placeholder="Escribe..." onkeypress="responder(event)">
+</div>
+</div>
+
+<footer>
+<p data-es="© 2026 Servicios Profesionales" data-en="© 2026 Professional Services">© 2026 Servicios Profesionales</p>
+</footer>
+
+<script>
+function responder(e){
+    if(e.key==="Enter"){
+        let input=document.getElementById("msg");
+        let chat=document.getElementById("chat");
+
+        let texto=input.value.toLowerCase();
+        let respuesta="Estoy aquí para ayudarte.";
+        let respuestaEn="I'm here to help you.";
+
+        if(texto.includes("hola")) { respuesta="Hola 😊 ¿En qué puedo ayudarte?"; respuestaEn="Hello 😊 How can I help you?"; }
+        if(texto.includes("precio")) { respuesta="Te damos presupuesto personalizado."; respuestaEn="We provide you with a personalized quote."; }
+        if(texto.includes("servicios")) { respuesta="Administración, gestoría e informática."; respuestaEn="Administration, business advisory and IT services."; }
+        if(texto.includes("experiencia")) { respuesta="Tengo más de 20 años de experiencia en administración y gestión empresarial."; respuestaEn="I have more than 20 years of experience in administration and business management."; }
+        if(texto.includes("sectores")) { respuesta="Trabajamos con servicios, comercio, pymes, tecnología y despacho profesional."; respuestaEn="We work with services, commerce, SMEs, technology and professional offices."; }
+        if(texto.includes("horario")) { respuesta="Nuestro horario de atención es de lunes a viernes de 9:00 a 18:00."; respuestaEn="Our office hours are Monday to Friday from 9:00 to 18:00."; }
+        if(texto.includes("ubicacion")) { respuesta="Atendemos de forma presencial y online, adaptándonos a tus necesidades."; respuestaEn="We offer in-person and online service, adapting to your needs."; }
+        if(texto.includes("coste")) { respuesta="Ofrecemos presupuestos personalizados según el servicio requerido."; respuestaEn="We offer personalized quotes based on the service required."; }
+        if(texto.includes("tiempos")) { respuesta="Los tiempos de respuesta se ajustan a cada proyecto, normalmente en 24-48 horas."; respuestaEn="Response times are adjusted to each project, normally within 24-48 hours."; }
+        if(texto.includes("proceso")) { respuesta="Analizamos tu situación, proponemos soluciones y ponemos en marcha la gestión completa."; respuestaEn="We analyze your situation, propose solutions and implement complete management."; }
+        if(texto.includes("contacto")) { respuesta="Puedes contactarnos por formulario, WhatsApp o correo electrónico."; respuestaEn="You can contact us via form, WhatsApp or email."; }
+        if(texto.includes("hello")) respuestaEn="Hello 😊 How can I help you?";
+        if(texto.includes("services")) respuestaEn="Administration, business advisory and IT services.";
+        if(texto.includes("experience")) respuestaEn="I have more than 20 years of experience in administration and business management.";
+
+        let textoFinal = currentLanguage === 'es' ? respuesta : respuestaEn;
+        let etiqueta = currentLanguage === 'es' ? 'Tú' : 'You';
+        let etiquetaIA = currentLanguage === 'es' ? 'IA' : 'AI';
+
+        chat.innerHTML += "<p><b>"+etiqueta+":</b> "+input.value+"</p>";
+        chat.innerHTML += "<p><b>"+etiquetaIA+":</b> "+textoFinal+"</p>";
+
+        input.value="";
+    }
+}
+
+const tabButtons = document.querySelectorAll('.tab-buttons button');
+const tabContents = document.querySelectorAll('.tab-content');
+
+const toggleBtn = document.getElementById('toggle-btn');
+const closeBtn = document.getElementById('close-btn');
+const chatbot = document.getElementById('chatbot');
+
+toggleBtn.addEventListener('click', () => {
+    chatbot.classList.toggle('collapsed');
+    chatbot.classList.toggle('expanded');
+});
+
+closeBtn.addEventListener('click', () => {
+    chatbot.classList.add('collapsed');
+    chatbot.classList.remove('expanded');
+});
+
+const quickButtons = document.querySelectorAll('.chat-questions button');
+quickButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const query = button.dataset.quick;
+        const input = document.getElementById('msg');
+        input.value = button.textContent;
+        responder({ key: 'Enter', target: input });
+    });
+});
+
+tabContents.forEach(content => {
+    content.style.display = 'none';
+});
+
+tabButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        const target = button.dataset.tab;
+
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        tabContents.forEach(content => {
+            content.style.display = content.id === target ? 'block' : 'none';
+        });
+    });
+});
+
+// Cerrar pestaña con la X (botón junto a la pestaña)
+document.querySelectorAll('.tab-btn-close').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const id = btn.dataset.for;
+        // ocultar solo el contenido
+        const content = document.getElementById(id);
+        if (content) content.style.display = 'none';
+        // desactivar botón de pestaña correspondiente pero mantenerla visible
+        tabButtons.forEach(b => {
+            if (b.dataset.tab === id) b.classList.remove('active');
+        });
+        // no eliminar ni ocultar el elemento de la pestaña, el usuario podrá reabrirla
+    });
+});
+
+const whatsappClose = document.querySelector('.whatsapp-close');
+const whatsappContainer = document.querySelector('.whatsapp-container');
+
+whatsappClose.addEventListener('click', () => {
+    whatsappContainer.classList.add('closed');
+});
+
+// Diccionario de traducciones
+const translations = {
+    es: {},
+    en: {}
+};
+
+let currentLanguage = 'es';
+
+// Función para traducir la página
+function translatePage(lang) {
+    currentLanguage = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dataset.lang = lang;
+    
+    // Traducir todos los elementos con atributos data-es y data-en
+    document.querySelectorAll('[data-es][data-en]').forEach(element => {
+        const esText = element.getAttribute('data-es');
+        const enText = element.getAttribute('data-en');
+        
+        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = lang === 'es' ? esText : enText;
+        } else {
+            element.textContent = lang === 'es' ? esText : enText;
+        }
+    });
+    
+    // Traducir botones de preguntas rápidas
+    document.querySelectorAll('.chat-questions button').forEach(btn => {
+        const esText = btn.getAttribute('data-es');
+        const enText = btn.getAttribute('data-en');
+        if (esText && enText) {
+            btn.textContent = lang === 'es' ? esText : enText;
+        }
+    });
+    
+    // Actualizar botones de idioma
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+    
+    // Guardar preferencia
+    localStorage.setItem('language', lang);
+}
+
+// Agregar event listeners a los botones de idioma
+document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        translatePage(btn.dataset.lang);
+    });
+});
+
+// Restaurar idioma guardado al cargar
+const savedLanguage = localStorage.getItem('language') || 'es';
+if (savedLanguage !== 'es') {
+    setTimeout(() => translatePage(savedLanguage), 100);
+}
+</script>
+
+</body>
+</html>
